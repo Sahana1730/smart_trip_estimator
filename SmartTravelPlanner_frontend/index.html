@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html ng-app="tripApp">
+<head>
+    <title>Smart Trip Cost Estimator</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body ng-controller="MainController">
+
+<div class="container">
+
+    <div class="glass-card text-center p-4 mt-5">
+
+        <h2 class="mb-4">🌍 Smart Trip Planner</h2>
+
+        <!-- Inputs -->
+        <div class="row">
+
+            <div class="col-md-4">
+                <select ng-model="city" class="form-control input-box">
+                    <option value="">📍 Destination</option>
+                    <option>Goa</option>
+                    <option>Manali</option>
+                    <option>Mumbai</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <input type="number" ng-model="days" placeholder="📅 Days" class="form-control input-box">
+            </div>
+
+            <div class="col-md-4">
+                <select ng-model="budget" class="form-control input-box">
+                    <option value="">💰 Budget</option>
+                    <option value="low">Low</option>
+                    <option value="mid">Medium</option>
+                    <option value="high">Luxury</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="btn btn-glow mt-4" ng-click="calculate()">
+            Calculate Trip ✨
+        </button>
+
+    </div>
+
+    <!-- RESULT -->
+    <div class="row mt-5" ng-if="result">
+
+        <div class="col-md-3">
+            <div class="card-box">
+                <i class="fas fa-hotel"></i>
+                <h5>Hotel</h5>
+                <p>₹{{result.hotel}}</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card-box">
+                <i class="fas fa-utensils"></i>
+                <h5>Food</h5>
+                <p>₹{{result.food}}</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card-box">
+                <i class="fas fa-taxi"></i>
+                <h5>Travel</h5>
+                <p>₹{{result.travel}}</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card-box total">
+                <i class="fas fa-wallet"></i>
+                <h5>Total</h5>
+                <p>₹{{result.total}}</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <button class="btn btn-success" ng-click="saveTrip()">💾 Save Trip</button>
+        </div>
+
+    </div>
+
+    <!-- SAVED -->
+    <div class="mt-5" ng-if="savedTrips.length > 0">
+
+        <h4 class="text-white text-center mb-3">Saved Trips</h4>
+
+        <div class="glass-card p-3">
+            <div class="saved-item" ng-repeat="trip in savedTrips">
+                📍 {{trip.city}} | {{trip.days}} days | ₹{{trip.total}}
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+<script src="app.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
